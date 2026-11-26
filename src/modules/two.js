@@ -1,5 +1,3 @@
-const two = () => {
-  console.log("two");
-};
+const two = () => {};
 
 export default two;

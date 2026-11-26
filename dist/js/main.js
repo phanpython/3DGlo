@@ -1,1 +1,1 @@
-(()=>{"use strict";console.log("my slider"),console.log("my menu"),console.log("agfag")})();
+(()=>{"use strict";console.log("one"),console.log("two")})();

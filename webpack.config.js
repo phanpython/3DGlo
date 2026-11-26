@@ -1,18 +1,18 @@
-import { watch } from "fs";
-import { resolve } from "path";
+const { watch } = require("fs");
+const path = require("path");
 
-// eslint-disable-next-line no-undef
-export const context = resolve(__dirname, "src");
-export const entry = "./index.js";
-export const output = {
-  filename: "js/main.js",
-  // eslint-disable-next-line no-undef
-  path: resolve(__dirname, "dist"),
-};
-export const devServer = {
-  hot: true,
-  static: {
-    directory: "./dist",
-    watch: true,
+module.exports = {
+  context: path.resolve(__dirname, "src"),
+  entry: "./index.js",
+  output: {
+    filename: "./js/main.js",
+    path: path.resolve(__dirname, "dist"),
+  },
+  devServer: {
+    hot: true,
+    static: {
+      directory: "./dist",
+      watch: true,
+    },
   },
 };

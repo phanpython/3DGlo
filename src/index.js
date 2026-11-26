@@ -1,8 +1,5 @@
-import sliderOne from "./modules/slider";
-import burger from "./modules/burger";
+import two from "./modules/two";
+import one from "./modules/one";
 
-sliderOne();
-burger();
-var a = "112344";
-
-console.log(a);
+one();
+two();

@@ -9,6 +9,16 @@ const calc = () => {
   const textInputs = document.querySelectorAll('input[type="text"]');
   const telInputs = document.querySelectorAll('input[type="tel"]');
 
+  calcSquare.addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/\D+/g, "");
+  });
+  calcCount.addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/\D+/g, "");
+  });
+  calcDay.addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/\D+/g, "");
+  });
+
   telInputs.forEach((telInput) => {
     telInput.addEventListener("input", (e) => {
       e.target.value = e.target.value.replace(/[^\d()-]/g, "");
@@ -26,18 +36,14 @@ const calc = () => {
   });
   textInputs.forEach((textInput) => {
     textInput.addEventListener("input", (e) => {
-      e.target.value = e.target.value.replace(/[^А-Яа-я- ]/g, "");
+      if (
+        e.target.className !== "calc-item calc-square" &&
+        e.target.className !== "calc-item calc-count" &&
+        e.target.className !== "calc-item calc-day"
+      ) {
+        e.target.value = e.target.value.replace(/[^А-Яа-я- ]/g, "");
+      }
     });
-  });
-
-  calcSquare.addEventListener("input", (e) => {
-    e.target.value = e.target.value.replace(/\D+/g, "");
-  });
-  calcCount.addEventListener("input", (e) => {
-    e.target.value = e.target.value.replace(/\D+/g, "");
-  });
-  calcDay.addEventListener("input", (e) => {
-    e.target.value = e.target.value.replace(/\D+/g, "");
   });
 };
 

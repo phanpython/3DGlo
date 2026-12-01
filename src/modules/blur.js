@@ -9,10 +9,16 @@ const blur = () => {
   function formatInputValue(input) {
     let value = input.value;
     if (!value) return;
-    console.log(input.type);
 
     const ruleType = input.type || "text";
-    const regex = disallowedChars[ruleType];
+    let regex = disallowedChars[ruleType];
+    if (
+      input.className == "calc-item calc-square" ||
+      input.className == "calc-item calc-count" ||
+      input.className == "calc-item calc-day"
+    ) {
+      regex = /\D+/g;
+    }
 
     if (regex) {
       value = value.replace(regex, "");

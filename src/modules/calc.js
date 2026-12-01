@@ -40,4 +40,5 @@ const calc = () => {
     e.target.value = e.target.value.replace(/\D+/g, "");
   });
 };
+
 export default calc;

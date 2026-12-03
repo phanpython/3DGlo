@@ -15,5 +15,11 @@ scroll();
 calc();
 blur();
 tabs();
-slider();
+slider({
+  slider: ".portfolio-content",
+  slide: ".portfolio-item",
+  dotsBlock: ".portfolio-dots",
+  slideActive: "portfolio-item-active",
+  dotActive: "dot-active",
+});
 sliderCarousel();

@@ -10,6 +10,9 @@
   "author": "Dmitry",
   "license": "ISC",
   "description": "",
+  "dependencies": {
+    "swiper": "^14.5.0"
+  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.15.0",

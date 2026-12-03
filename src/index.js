@@ -5,6 +5,8 @@ import scroll from "./modules/scroll";
 import calc from "./modules/calc";
 import blur from "./modules/blur";
 import tabs from "./modules/tabs";
+import slider from "./modules/slider";
+import sliderCarousel from "./modules/sliderCarousel";
 
 timer("30 December 2026");
 menu();
@@ -13,3 +15,5 @@ scroll();
 calc();
 blur();
 tabs();
+slider();
+sliderCarousel();

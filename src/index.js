@@ -7,6 +7,7 @@ import blur from "./modules/blur";
 import tabs from "./modules/tabs";
 import slider from "./modules/slider";
 import sliderCarousel from "./modules/sliderCarousel";
+import calcPrice from "./modules/calcPrice";
 
 timer("30 December 2026");
 menu();
@@ -23,3 +24,4 @@ slider({
   dotActive: "dot-active",
 });
 sliderCarousel();
+calcPrice(100);

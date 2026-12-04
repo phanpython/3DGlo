@@ -13,6 +13,7 @@ const calcPrice = (price = 100) => {
     let totalValue = 0;
     let calcCountValue = 1;
     let calcDayValue = 1;
+    let count = 0;
 
     if (calcCount.value > 1) {
       calcCountValue += +calcCount.value / 10;
@@ -30,7 +31,18 @@ const calcPrice = (price = 100) => {
     } else {
       totalValue = 0;
     }
-    total.textContent = totalValue;
+    console.log(totalValue);
+    if (totalValue > 0) {
+      let intervalId = setInterval(() => {
+        count++;
+        total.textContent = count;
+        if (count === totalValue) {
+          clearInterval(intervalId);
+        }
+      }, 1);
+    } else {
+      total.textContent = totalValue;
+    }
   };
   calcBlock.addEventListener("input", (e) => {
     if (

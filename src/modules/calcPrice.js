@@ -1,3 +1,5 @@
+import { animate } from "./helpers";
+
 const calcPrice = (price = 100) => {
   const calcBlock = document.querySelector(".calc-block");
   let calcSquare = document.querySelector(".calc-square");
@@ -13,7 +15,6 @@ const calcPrice = (price = 100) => {
     let totalValue = 0;
     let calcCountValue = 1;
     let calcDayValue = 1;
-    let count = 0;
 
     if (calcCount.value > 1) {
       calcCountValue += +calcCount.value / 10;
@@ -31,15 +32,18 @@ const calcPrice = (price = 100) => {
     } else {
       totalValue = 0;
     }
-    console.log(totalValue);
     if (totalValue > 0) {
-      let intervalId = setInterval(() => {
-        count++;
-        total.textContent = count;
-        if (count === totalValue) {
-          clearInterval(intervalId);
-        }
-      }, 1);
+      setTimeout(() => {
+        animate({
+          duration: 1000,
+          timing(timeFraction) {
+            return timeFraction;
+          },
+          draw(progress) {
+            total.textContent = Math.floor(progress * totalValue);
+          },
+        });
+      }, 250);
     } else {
       total.textContent = totalValue;
     }
